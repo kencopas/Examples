@@ -23,8 +23,8 @@ class PokeClient:
         url = f"{self.base_url}/{endpoint.lstrip('/')}"
         return self.session.get(url, params=params)
 
-    def list_pokemon(self, limit: int) -> dict:
-        response = self.get("pokemon", limit=limit)
+    def list_pokemon(self, offset: int, limit: int) -> dict:
+        response = self.get("pokemon", limit=limit, offset=offset)
         data = response.json()
         return data
 
